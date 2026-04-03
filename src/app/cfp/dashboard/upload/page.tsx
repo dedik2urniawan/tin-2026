@@ -18,7 +18,17 @@ const toolbarOptions = [
   ['clean']
 ]
 
+import { Suspense } from 'react'
+
 export default function CFPUploadPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen pt-24 pb-16 flex justify-center items-center">Loading form...</div>}>
+      <CFPUploadContent />
+    </Suspense>
+  )
+}
+
+function CFPUploadContent() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string|null>(null)
   const [success, setSuccess] = useState(false)
