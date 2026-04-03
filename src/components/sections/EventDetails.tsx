@@ -91,7 +91,7 @@ export default function EventDetails() {
                 className={`group p-7 rounded-2xl ${evt.bg} border ${evt.border} card-hover shadow-sm relative overflow-hidden`}
               >
                 <div className="absolute -right-6 -bottom-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500 transform group-hover:scale-110 group-hover:rotate-12">
-                  {React.cloneElement(evt.icon as React.ReactElement, { className: 'w-36 h-36' })}
+                  {React.cloneElement(evt.icon as React.ReactElement<{ className: string }>, { className: 'w-36 h-36' })}
                 </div>
 
                 <div className={`w-14 h-14 rounded-2xl ${evt.iconBg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
