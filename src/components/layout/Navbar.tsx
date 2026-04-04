@@ -56,14 +56,13 @@ export default function Navbar() {
     return '/dashboard'
   }
 
-  // Nav style based on page type
   let navBg: string
   if (isInternalPage) {
     navBg = 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm'
   } else if (isScrolled) {
     navBg = 'bg-white/95 backdrop-blur-xl border-b border-blue-100 shadow-md'
   } else {
-    navBg = 'bg-transparent'
+    navBg = 'bg-gradient-to-r from-[#0f2a5e]/95 via-[#1d4ed8]/90 to-[#1e40af]/95 backdrop-blur-md border-b border-white/10 shadow-lg'
   }
 
   const textClass = isInternalPage || isScrolled ? 'text-slate-900' : 'text-white'

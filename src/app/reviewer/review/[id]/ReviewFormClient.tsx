@@ -46,6 +46,7 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
   const [commentsPublic, setCommentsPublic] = useState<string>('')
   const [commentsPrivate, setCommentsPrivate] = useState<string>('')
   const [conflictFree, setConflictFree] = useState<boolean>(false)
+  const [presentationType, setPresentationType] = useState<string>('')
 
   // Initialize Data (if already reviewed)
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
       setRecommendation(paper.recommendation || '')
       setCommentsPublic(paper.reviewer_comment_public || '')
       setCommentsPrivate(paper.reviewer_comment_private || '')
+      setPresentationType(paper.presentation_type || '')
       if (paper.reviewed_at) setConflictFree(true)
     }
   }, [paper])
@@ -80,7 +82,13 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
   const isFormValid = () => {
     const isKualitatifComplete = KUALITATIF_ITEMS.every(it => kualitatif[it.key])
     const isKuantitatifComplete = KUANTITATIF_ITEMS.every(it => kuantitatif[it.key] !== '')
-    return isKualitatifComplete && isKuantitatifComplete && recommendation && conflictFree
+    const baseValid = isKualitatifComplete && isKuantitatifComplete && recommendation && conflictFree
+    
+    // Jika full paper sudah ada, reviewer wajib mengisi presentationType
+    if (paper?.full_paper_url) {
+      return baseValid && presentationType !== ''
+    }
+    return baseValid
   }
 
   // Handle Submit
@@ -100,9 +108,13 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
     try {
       // Tentukan status artikel
       let updatedStatus = paper.status
-      if (recommendation === 'accepted') updatedStatus = 'accepted'
-      else if (recommendation === 'minor_revision' || recommendation === 'major_revision') updatedStatus = 'revision'
-      else if (recommendation === 'rejected') updatedStatus = 'rejected'
+      if (paper.status === 'full_paper_submitted' && presentationType) {
+        updatedStatus = 'final_accepted'
+      } else {
+        if (recommendation === 'accepted') updatedStatus = 'accepted'
+        else if (recommendation === 'minor_revision' || recommendation === 'major_revision') updatedStatus = 'revision'
+        else if (recommendation === 'rejected') updatedStatus = 'rejected'
+      }
 
       const payload = {
         ...kualitatif,
@@ -115,7 +127,8 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
         reviewer_id: reviewerId,
         reviewer_name: reviewerName,
         reviewer_institution: reviewerInstitution,
-        status: updatedStatus
+        status: updatedStatus,
+        presentation_type: presentationType || paper.presentation_type,
       }
 
       const { error } = await supabase
@@ -347,6 +360,38 @@ export default function ReviewFormClient({ paper, reviewerName, reviewerInstitut
           </div>
         </div>
       </div>
+
+      {/* Bagian VIII: Penentuan Presentasi (Hanya Jika Full Paper Diunggah) */}
+      {paper?.full_paper_url && (
+        <div className="bg-purple-50 p-6 md:p-8 rounded-3xl shadow-sm border border-purple-200">
+          <h2 className="text-xl font-bold text-purple-900 mb-6 border-b border-purple-200 pb-3">IV. Penentuan Presentasi Full Paper</h2>
+          <div className="mb-4">
+            <h3 className="font-bold text-sm text-purple-800 mb-3 uppercase tracking-wider">Tipe Presentasi <span className="text-red-500">*</span></h3>
+            <p className="text-xs text-purple-700 mb-4 font-semibold">Tentukan tipe presentasi akhir untuk penulis ini. Keputusan ini bersifat final dan menentukan track penulis pada saat The Conference day.</p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 mb-6">
+               <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/papers/${paper.full_paper_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-4 py-2 bg-purple-600 text-white font-bold rounded-xl shadow-md hover:bg-purple-700 transition-colors">
+                  <Download className="w-4 h-4 mr-2" /> Unduh Full Paper
+               </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { val: 'oral', label: 'Oral Presentation (Dipresentasikan Langsung via Slide)' },
+                { val: 'poster', label: 'Poster Presentation (E-Poster Display)' }
+              ].map(opt => {
+                const isActive = presentationType === opt.val
+                return (
+                  <label key={opt.val} className={`cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition-all bg-white ${isActive ? 'border-purple-500 ring-2 ring-purple-500 shadow-md' : 'border-purple-200 hover:border-purple-300'}`}>
+                    <input type="radio" className="sr-only" name="presentationType" value={opt.val} checked={isActive} onChange={(e) => setPresentationType(e.target.value)} />
+                    <span className={`font-bold text-sm mt-0.5 ${isActive ? 'text-purple-700' : 'text-slate-600'}`}>{opt.label}</span>
+                  </label>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Integritas & Submit */}
       <div className="bg-slate-800 p-6 md:p-8 rounded-3xl shadow-xl border border-slate-700 text-white">

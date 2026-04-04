@@ -19,8 +19,10 @@ const STATUS_CONFIG: Record<string, { label: string; icon: any; color: string; b
   submitted:    { label: 'Menunggu Review',  icon: Clock,        color: 'text-amber-700',  bg: 'bg-amber-50',  border: 'border-amber-200' },
   under_review: { label: 'Sedang Direview',  icon: BookOpen,     color: 'text-blue-700',   bg: 'bg-blue-50',   border: 'border-blue-200' },
   revision:     { label: 'Perlu Revisi',     icon: AlertCircle,  color: 'text-orange-700', bg: 'bg-orange-50', border: 'border-orange-200' },
-  accepted:     { label: 'Diterima ✅',      icon: CheckCircle2, color: 'text-emerald-700',bg: 'bg-emerald-50',border: 'border-emerald-200' },
+  accepted:     { label: 'Abstrak Diterima ✅',icon: CheckCircle2, color: 'text-emerald-700',bg: 'bg-emerald-50',border: 'border-emerald-200' },
   rejected:     { label: 'Ditolak',          icon: XCircle,      color: 'text-red-700',    bg: 'bg-red-50',    border: 'border-red-200' },
+  full_paper_submitted: { label: 'Full Paper Terkirim', icon: FileUp, color: 'text-purple-700', bg: 'bg-purple-50', border: 'border-purple-200' },
+  final_accepted:       { label: 'Final / Siap Presentasi ✅', icon: Award, color: 'text-indigo-700', bg: 'bg-indigo-50', border: 'border-indigo-200' },
 }
 
 export default function CFPDashboard() {

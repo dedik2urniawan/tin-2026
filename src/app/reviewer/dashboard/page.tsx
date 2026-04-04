@@ -17,6 +17,8 @@ const STATUS_MAP: Record<string, { label: string; color: string; bg: string }> =
   revision: { label: 'Revisi', color: 'text-orange-700', bg: 'bg-orange-100' },
   accepted: { label: 'Diterima', color: 'text-emerald-700', bg: 'bg-emerald-100' },
   rejected: { label: 'Ditolak', color: 'text-red-700', bg: 'bg-red-100' },
+  full_paper_submitted: { label: 'Full Paper Masuk', color: 'text-purple-700', bg: 'bg-purple-100' },
+  final_accepted: { label: 'Selesai (Final)', color: 'text-indigo-700', bg: 'bg-indigo-100' },
 }
 
 const SUBJECT_INFO: Record<string, { label: string; color: string; bg: string; border: string }> = {
@@ -201,8 +203,15 @@ export default async function ReviewerDashboard() {
                             {row.file_url && (
                               <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/papers/${row.file_url}`}
                                 target="_blank" rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-                                <ExternalLink className="w-3.5 h-3.5" /> PDF
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors w-full">
+                                <ExternalLink className="w-3.5 h-3.5" /> PDF Abstrak
+                              </a>
+                            )}
+                            {row.full_paper_url && (
+                              <a href={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/papers/${row.full_paper_url}`}
+                                target="_blank" rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-purple-100 text-purple-700 hover:bg-purple-200 transition-colors w-full mt-1">
+                                <ExternalLink className="w-3.5 h-3.5" /> Full Paper
                               </a>
                             )}
                           </div>

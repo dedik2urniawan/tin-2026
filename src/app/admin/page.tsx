@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
-import { CheckCircle, ExternalLink, ShieldCheck, Printer, Ticket } from 'lucide-react'
+import { CheckCircle, ExternalLink, ShieldCheck, Printer, Ticket, Download, FileSignature } from 'lucide-react'
 import { revalidatePath } from 'next/cache'
 
 export default async function AdminDashboard() {
@@ -136,13 +136,13 @@ export default async function AdminDashboard() {
                           )}
                           {/* Print Ticket */}
                           <Link href={`/admin/print/ticket/${row.user_id}`} target="_blank"
-                            className="w-full inline-flex items-center justify-center px-3 py-2 bg-primary-50 text-primary-700 border border-primary-200 font-bold rounded-xl hover:bg-primary-100 transition-colors text-xs gap-1.5">
-                            <Ticket className="w-3.5 h-3.5" /> Cetak Tiket
+                            className="w-full flex items-center justify-center px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-md text-xs gap-1.5">
+                            <Download className="w-3.5 h-3.5" /> Cetak Tiket
                           </Link>
                           {/* Print Receipt */}
                           <Link href={`/admin/print/receipt/${row.user_id}`} target="_blank"
-                            className="w-full inline-flex items-center justify-center px-3 py-2 bg-slate-50 text-slate-700 border border-slate-200 font-bold rounded-xl hover:bg-slate-100 transition-colors text-xs gap-1.5">
-                            <Printer className="w-3.5 h-3.5" /> Cetak Kuitansi
+                            className="w-full flex items-center justify-center px-4 py-2 bg-white text-emerald-700 border border-emerald-300 rounded-xl font-bold hover:bg-emerald-50 transition-all text-xs gap-1.5">
+                            <FileSignature className="w-3.5 h-3.5" /> Cetak Kuitansi
                           </Link>
                         </div>
                       </td>
