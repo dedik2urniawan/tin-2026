@@ -11,14 +11,6 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  // 1. Cek role dari metadata (tidak butuh query DB, selalu akurat)
-  const metaRole = user.user_metadata?.role || user.app_metadata?.role
-  if (metaRole === 'cfp_participant') redirect('/cfp/dashboard')
-
-  // 2. Double-check via cfp_users table sebagai fallback
-  const { data: cfpUser } = await supabase.from('cfp_users').select('id').eq('id', user!.id).maybeSingle()
-  if (cfpUser) redirect('/cfp/dashboard')
-
   const { data: profile } = await supabase.from('users').select('*').eq('id', user.id).single()
   const { data: registration } = await supabase.from('registrations').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
 

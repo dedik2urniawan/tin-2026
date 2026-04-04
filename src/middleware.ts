@@ -26,13 +26,8 @@ export async function middleware(request: NextRequest) {
 
   const REVIEWER_EMAILS = ['asdi@tin2026.com', 'isna@tin2026.com', 'asni@tin2026.com', 'paperadmin@tin2026.com']
 
-  // ── Redirect jika user CFP nyasar ke /dashboard event ──────────
-  // Cek dari user_metadata.role (selalu ada di JWT, tidak butuh DB query)
+  // ── Redirect Admin/Reviewer dari /dashboard ──────────
   if (pathname === '/dashboard' && user) {
-    const role = user.user_metadata?.role || user.app_metadata?.role
-    if (role === 'cfp_participant') {
-      return NextResponse.redirect(new URL('/cfp/dashboard', request.url))
-    }
     // Fallback: cek email reviewer yang nyasar ke /dashboard
     if (REVIEWER_EMAILS.includes(user.email || '')) {
       return NextResponse.redirect(new URL('/reviewer/dashboard', request.url))

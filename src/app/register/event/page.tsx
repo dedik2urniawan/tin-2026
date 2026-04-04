@@ -167,10 +167,10 @@ export default function RegisterEventPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="md:col-span-2">
                     <label className={labelClass}>Nama Lengkap (Sesuai Sertifikat) *</label>
-                    <div className="flex gap-2">
-                      <input type="text" name="gelarDepan" value={formData.gelarDepan} onChange={handleChange} placeholder="Gelar Depan" className={`${inputClass} w-1/4`} />
-                      <input type="text" name="namaLengkap" value={formData.namaLengkap} onChange={handleChange} required placeholder="Nama Lengkap" className={`${inputClass} flex-1`} />
-                      <input type="text" name="gelarBelakang" value={formData.gelarBelakang} onChange={handleChange} placeholder="Gelar Belakang" className={`${inputClass} w-1/4`} />
+                    <div className="grid gap-2" style={{ gridTemplateColumns: '160px 1fr 200px' }}>
+                      <input type="text" name="gelarDepan" value={formData.gelarDepan} onChange={handleChange} placeholder="Gelar Depan" className={inputClass} />
+                      <input type="text" name="namaLengkap" value={formData.namaLengkap} onChange={handleChange} required placeholder="Nama Lengkap" className={inputClass} />
+                      <input type="text" name="gelarBelakang" value={formData.gelarBelakang} onChange={handleChange} placeholder="Gelar Belakang (S.Gz, M.Kes)" className={inputClass} />
                     </div>
                   </div>
                   <div className="md:col-span-2">
