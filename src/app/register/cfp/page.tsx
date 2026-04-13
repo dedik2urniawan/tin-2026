@@ -100,8 +100,8 @@ export default function RegisterCFPPage() {
       }
 
       setSuccess(true)
-      // is_existing_account = email sudah ada sebagai event user
-      const dest = result.is_existing_account ? '/choose-dashboard' : '/cfp/dashboard'
+      // is_existing_account = email sudah ada sebagai event user (legacy logic, keep it but route to cfp)
+      const dest = '/cfp/dashboard'
       setTimeout(() => router.push(dest), 2000)
 
     } catch (err: any) {
@@ -133,20 +133,6 @@ export default function RegisterCFPPage() {
             <p className="text-slate-500">Daftarkan diri Anda sebagai penulis/presenter TIN 2026</p>
           </div>
           
-          {/* Info Banner for Existing Event Users */}
-          <div className="mb-8 p-4 md:p-5 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-start gap-4">
-            <div className="bg-indigo-100 p-2 rounded-full mt-0.5 text-indigo-600 shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-              </svg>
-            </div>
-            <div>
-              <h3 className="font-bold text-indigo-900 mb-1 leading-tight">Sudah Mendaftar sebagai Peserta Event?</h3>
-              <p className="text-sm text-indigo-700/80 leading-relaxed">
-                Jika Anda sudah mendaftar sebagai peserta Seminar/Workshop (Event), Anda <strong>tidak perlu</strong> membuat akun baru. Cukup isi form di bawah menggunakan <strong>Email dan Password Event Anda</strong>, sistem akan otomatis menambahkan akses CFP ke akun Anda.
-              </p>
-            </div>
-          </div>
 
           <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 lg:p-10">
             {error && <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm">{error}</div>}

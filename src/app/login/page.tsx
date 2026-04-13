@@ -32,18 +32,12 @@ export default function LoginPage() {
     } else if (REVIEWER_EMAILS.includes(loggedEmail)) {
       router.push('/reviewer/dashboard')
     } else {
-      // Check dual-role: cek both tables
-      const [{ data: cfpUser }, { data: eventUser }] = await Promise.all([
-        supabase.from('cfp_users').select('id').eq('id', data.user!.id).maybeSingle(),
-        supabase.from('users').select('id').eq('id', data.user!.id).maybeSingle(),
-      ])
-      if (cfpUser && eventUser) {
-        // User punya KEDUA akun → pilih dashboard
-        router.push('/choose-dashboard')
-      } else if (cfpUser) {
+      // Cukup cek cfp_users karena event registration ke Persagi.
+      const { data: cfpUser } = await supabase.from('cfp_users').select('id').eq('id', data.user!.id).maybeSingle()
+      if (cfpUser) {
         router.push('/cfp/dashboard')
       } else {
-        router.push('/dashboard')
+        setError('Login gagal. Untuk peserta Event TIN, silakan login melalui portal web anggota.persagi.org.')
       }
     }
   }

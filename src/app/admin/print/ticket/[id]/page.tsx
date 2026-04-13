@@ -52,7 +52,7 @@ export default async function AdminPrintTicket({ params }: { params: Promise<{ i
               { label: 'Instansi', value: profile.institution },
               { label: 'Kategori', value: registration.category },
               { label: 'Status', value: registration.status === 'approved' ? '✅ LUNAS & TERVERIFIKASI' : '⏳ Menunggu Verifikasi' },
-              { label: 'Tanggal & Tempat', value: '3–5 Juli 2026 | HARRIS Hotel Gubeng, Surabaya' },
+              { label: 'Tanggal & Tempat', value: '3–5 Juli 2026 | The Trans Luxury Hotel, Surabaya' },
             ].map(item => (
               <div key={item.label} className="flex justify-between items-start py-2 border-b border-slate-100 last:border-0">
                 <span className="text-slate-500 font-medium">{item.label}</span>

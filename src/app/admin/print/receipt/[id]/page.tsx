@@ -69,7 +69,7 @@ export default async function AdminPrintReceipt({ params }: { params: Promise<{ 
             </div>
             <div className="grid grid-cols-3 gap-2 py-3 border-b border-slate-100">
               <span className="text-slate-500 font-medium">Keperluan</span>
-              <span className="col-span-2 font-bold text-slate-900">Biaya Registrasi TIN 2026 PERSAGI<br/>3–5 Juli 2026, HARRIS Hotel Gubeng, Surabaya</span>
+              <span className="col-span-2 font-bold text-slate-900">Biaya Registrasi TIN 2026 PERSAGI<br/>3–5 Juli 2026, The Trans Luxury Hotel, Surabaya</span>
             </div>
 
             {/* Amount */}

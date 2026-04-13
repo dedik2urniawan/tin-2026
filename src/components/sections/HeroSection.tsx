@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
-import { Ticket, FileText, X, ArrowRight, ChevronRight, Star, Users, BookOpen } from 'lucide-react'
+import { Ticket, FileText, X, ArrowRight, ChevronRight, Star, Users, BookOpen, ExternalLink } from 'lucide-react'
 
 export default function HeroSection() {
   const [showModal, setShowModal] = useState(false)
@@ -171,22 +171,24 @@ export default function HeroSection() {
               {/* Modal Body */}
               <div className="p-6 space-y-4">
                 {/* Option 1: Registrasi Even */}
-                <Link href="/register/event" onClick={() => setShowModal(false)}
-                  className="group flex items-start p-5 rounded-2xl border-2 border-slate-200 hover:border-primary-400 hover:bg-primary-50 transition-all duration-200 card-hover">
-                  <div className="w-12 h-12 rounded-2xl bg-primary-100 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-primary-200 transition-colors">
-                    <Ticket className="w-6 h-6 text-primary-700" />
+                <a href="https://anggota.persagi.org/auth" target="_blank" rel="noopener noreferrer" onClick={() => setShowModal(false)}
+                  className="group flex items-start p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all duration-200 card-hover relative overflow-hidden">
+                  <div className="absolute top-0 right-0 py-1 px-3 bg-red-100 text-red-700 text-[10px] font-black tracking-wider uppercase rounded-bl-xl border-b border-l border-red-200">
+                     Via Web Persagi
                   </div>
-                  <div className="flex-1">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                    <Ticket className="w-6 h-6 text-slate-700" />
+                  </div>
+                  <div className="flex-1 mt-1">
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="font-bold text-slate-900 text-lg">Registrasi Even</h3>
-                      <span className="text-xs font-bold px-2.5 py-1 bg-primary-100 text-primary-700 rounded-full">Peserta TIN</span>
                     </div>
-                    <p className="text-sm text-slate-500 leading-relaxed">Daftar sebagai peserta Temu Ilmiah Nasional 2026. Termasuk akses plenary session, simposium paralel, dan networking.</p>
-                    <div className="mt-3 flex items-center text-primary-600 text-sm font-semibold">
-                      Daftar sebagai Peserta <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                    <p className="text-sm text-slate-500 leading-relaxed">Pendaftaran peserta langsung diarahkan ke portal resmi persimpangan <strong>anggota.persagi.org</strong></p>
+                    <div className="mt-3 flex items-center text-slate-600 text-sm font-semibold">
+                      Buka Web Persagi <ExternalLink className="w-4 h-4 ml-1" />
                     </div>
                   </div>
-                </Link>
+                </a>
 
                 {/* Option 2: Registrasi Call for Paper */}
                 <Link href="/register/cfp" onClick={() => setShowModal(false)}
