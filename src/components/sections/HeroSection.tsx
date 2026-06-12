@@ -191,27 +191,24 @@ export default function HeroSection() {
                 </a>
 
                 {/* Option 2: Registrasi Call for Paper */}
-                <Link href="/register/cfp" onClick={() => setShowModal(false)}
-                  className="group flex items-start p-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all duration-200 card-hover">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-indigo-200 transition-colors">
-                    <FileText className="w-6 h-6 text-indigo-700" />
+                <a href="https://web.persagi.org/events/temu-ilmiah-nasional-persatuan-ahli-gizi-indonesia-2026" target="_blank" rel="noopener noreferrer" onClick={() => setShowModal(false)}
+                  className="group flex items-start p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all duration-200 card-hover relative overflow-hidden">
+                  <div className="absolute top-0 right-0 py-1 px-3 bg-red-100 text-red-700 text-[10px] font-black tracking-wider uppercase rounded-bl-xl border-b border-l border-red-200">
+                     Via Web Persagi
                   </div>
-                  <div className="flex-1">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                    <FileText className="w-6 h-6 text-slate-700" />
+                  </div>
+                  <div className="flex-1 mt-1">
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="font-bold text-slate-900 text-lg">Registrasi Call for Paper</h3>
-                      <span className="text-xs font-bold px-2.5 py-1 bg-indigo-100 text-indigo-700 rounded-full">Penulis / Presenter</span>
                     </div>
-                    <p className="text-sm text-slate-500 leading-relaxed">Submit abstrak penelitian Anda untuk dipresentasikan pada TIN 2026 dan dipublikasikan di jurnal ilmiah terakreditasi.</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {['AsDI', 'ISNA', 'ASNI'].map(s => (
-                        <span key={s} className="text-xs px-2 py-0.5 bg-indigo-100 text-indigo-600 rounded-full font-medium">{s}</span>
-                      ))}
-                    </div>
-                    <div className="mt-3 flex items-center text-indigo-600 text-sm font-semibold">
-                      Daftar sebagai Penulis <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                    <p className="text-sm text-slate-500 leading-relaxed">Pendaftaran dan submission abstrak CFP TIN 2026 kini dialihkan sepenuhnya ke portal resmi <strong>anggota.persagi.org</strong></p>
+                    <div className="mt-3 flex items-center text-slate-600 text-sm font-semibold">
+                      Buka Web Persagi <ExternalLink className="w-4 h-4 ml-1" />
                     </div>
                   </div>
-                </Link>
+                </a>
               </div>
 
               <div className="px-6 pb-6 text-center text-xs text-slate-400">

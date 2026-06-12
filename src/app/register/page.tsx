@@ -55,44 +55,27 @@ export default function RegisterChooser() {
 
             {/* Option 2: CFP Registration */}
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
-              <Link href="/register/cfp"
-                className="group flex items-start p-7 rounded-2xl bg-white border-2 border-slate-200 hover:border-indigo-400 hover:shadow-lg transition-all duration-300 card-hover shadow-sm">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-100 flex items-center justify-center mr-5 flex-shrink-0 group-hover:bg-indigo-200 transition-colors">
-                  <FileText className="w-8 h-8 text-indigo-700" />
+              <a href="https://web.persagi.org/events/temu-ilmiah-nasional-persatuan-ahli-gizi-indonesia-2026" target="_blank" rel="noopener noreferrer"
+                className="group flex items-start p-7 rounded-2xl bg-white border-2 border-slate-200 hover:border-slate-400 hover:shadow-lg transition-all duration-300 card-hover shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 py-1 px-4 bg-red-100 text-red-700 text-xs font-black tracking-widest uppercase rounded-bl-2xl border-b border-l border-red-200">
+                   Via Web Persagi
                 </div>
-                <div className="flex-1">
+                <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mr-5 flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                  <FileText className="w-8 h-8 text-slate-700" />
+                </div>
+                <div className="flex-1 mt-2">
                   <div className="flex items-center justify-between mb-2">
                     <h2 className="text-xl font-black text-slate-900">Registrasi Call for Paper</h2>
-                    <span className="text-xs font-bold px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full border border-indigo-200">Penulis / Presenter</span>
+                    <span className="text-xs font-bold px-3 py-1 bg-slate-100 text-slate-700 rounded-full border border-slate-200">Penulis / Presenter</span>
                   </div>
                   <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                    Submit abstrak penelitian untuk dipresentasikan dan dipublikasikan di jurnal ilmiah terakreditasi.
+                    Submit abstrak penelitian dan publikasi jurnal ilmiah CFP TIN 2026 kini dikelola sepenuhnya satu pintu melalui aplikasi pusat PERSAGI.
                   </p>
-                  <div className="grid grid-cols-3 gap-2 mb-3">
-                    {[
-                      { name: 'AsDI', desc: 'Gizi Klinik & Dietetik', color: 'bg-blue-50 border-blue-200 text-blue-700' },
-                      { name: 'ISNA', desc: 'Gizi Olahraga', color: 'bg-green-50 border-green-200 text-green-700' },
-                      { name: 'ASNI', desc: 'Gizi Komunitas', color: 'bg-purple-50 border-purple-200 text-purple-700' },
-                    ].map(s => (
-                      <div key={s.name} className={`p-2 rounded-xl border text-center ${s.color}`}>
-                        <div className="font-black text-sm">{s.name}</div>
-                        <div className="text-xs opacity-80 leading-tight mt-0.5">{s.desc}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <ul className="space-y-1.5">
-                    {['Prosiding, Suplemen Jurnal, atau Jurnal Reguler', 'Oral atau Poster Presentation'].map(f => (
-                      <li key={f} className="flex items-center text-sm text-slate-600">
-                        <CheckCircle className="w-4 h-4 text-indigo-500 mr-2 flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex items-center text-indigo-600 font-bold text-sm">
-                    Lanjut ke Form CFP <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  <div className="mt-4 flex items-center text-slate-600 font-bold text-sm">
+                    Buka Portal Anggota Persagi <ExternalLink className="w-4 h-4 ml-1.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </div>
                 </div>
-              </Link>
+              </a>
             </motion.div>
           </div>
 

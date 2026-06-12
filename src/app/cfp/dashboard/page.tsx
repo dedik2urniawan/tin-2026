@@ -139,12 +139,11 @@ export default function CFPDashboard() {
                 Selamat datang, <span className="font-bold text-slate-700">{profile?.full_name || user?.email}</span>
               </p>
             </div>
-            <Link href="/cfp/dashboard/upload"
+            <a href="https://web.persagi.org/events/temu-ilmiah-nasional-persatuan-ahli-gizi-indonesia-2026" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white shadow-lg
-                hover:scale-105 active:scale-95 transition-all"
-              style={{ background: 'linear-gradient(135deg, #4f46e5, #6d28d9)' }}>
-              <Plus className="w-5 h-5" /> Tambah Submission
-            </Link>
+                hover:scale-105 active:scale-95 transition-all bg-red-600 hover:bg-red-700">
+              <ExternalLink className="w-5 h-5" /> Buka Web Persagi
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -152,8 +151,28 @@ export default function CFPDashboard() {
             {/* ── Main: Submissions ── */}
             <div className="lg:col-span-2 space-y-6">
 
+              {/* ── ALihkan CFP ke Persagi Pusat ── */}
+              <div className="bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-200 rounded-3xl p-6 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 py-1 px-4 bg-red-500 text-white text-xs font-black tracking-widest uppercase rounded-bl-2xl">
+                   PENGUMUMAN PENTING
+                </div>
+                <h3 className="text-red-900 font-black text-xl mb-3 flex items-center gap-2 mt-2">
+                  <AlertCircle className="w-6 h-6 text-red-600" />
+                  Sistem CFP TIN 2026 Dipindahkan
+                </h3>
+                <p className="text-red-800 text-sm mb-5 leading-relaxed font-medium">
+                  Sehubungan dengan perubahan kebijakan DPP PERSAGI, seluruh platform pengumpulan abstrak (Call for Paper) TIN 2026 kini telah dikonsolidasikan dan dipindahkan <strong>sepenuhnya menjadi satu pintu melalui portal resmi PERSAGI</strong>. Anda tidak dapat lagi mengirimkan atau menambahkan submission baru melalui portal ini.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="https://web.persagi.org/events/temu-ilmiah-nasional-persatuan-ahli-gizi-indonesia-2026" target="_blank" rel="noopener noreferrer" 
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-red-600 text-white font-bold rounded-xl text-sm hover:bg-red-700 transition-colors shadow-md hover:shadow-lg">
+                    <ExternalLink className="w-4 h-4" /> Kunjungi Portal CFP Persagi Pusat
+                  </a>
+                </div>
+              </div>
+
               {/* Template Info Card */}
-              <div className="bg-indigo-50 border border-indigo-100 rounded-3xl p-6 shadow-sm">
+              <div className="bg-indigo-50 border border-indigo-100 rounded-3xl p-6 shadow-sm opacity-60 pointer-events-none">
                 <h3 className="text-indigo-900 font-bold text-lg mb-2 flex items-center gap-2">
                   <FileText className="w-5 h-5 text-indigo-600" />
                   Template & Panduan Abstrak
@@ -190,12 +209,11 @@ export default function CFPDashboard() {
                     <p className="text-slate-400 text-sm mb-6">
                       Klik tombol di bawah untuk mengunggah abstrak pertama Anda
                     </p>
-                    <Link href="/cfp/dashboard/upload"
+                    <a href="https://web.persagi.org/events/temu-ilmiah-nasional-persatuan-ahli-gizi-indonesia-2026" target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white text-sm
-                        hover:scale-105 transition-all shadow-md"
-                      style={{ background: 'linear-gradient(135deg, #4f46e5, #6d28d9)' }}>
-                      <Plus className="w-4 h-4" /> Upload Abstrak Pertama
-                    </Link>
+                        hover:scale-105 transition-all shadow-md bg-red-600 hover:bg-red-700">
+                      <ExternalLink className="w-4 h-4" /> Buka Web Persagi
+                    </a>
                   </div>
                 ) : (
                   <div className="divide-y divide-slate-100">
